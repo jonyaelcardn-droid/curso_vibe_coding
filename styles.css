@@ -275,4 +275,21 @@ body {
     padding-top: 0.5rem;
     flex-wrap: wrap;
     gap: 0.5rem;
+    .btn-3d {
+    text-decoration: none;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--accent-vib);
+    background-color: rgba(34, 211, 238, 0.1);
+    border: 1px solid rgba(34, 211, 238, 0.35);
+    padding: 0.35rem 0.75rem;
+    border-radius: 6px;
+    transition: background-color 0.2s, border-color 0.2s;
+}
+
+.btn-3d:hover {
+    background-color: rgba(34, 211, 238, 0.2);
+    border-color: var(--accent-vib);
+}
 }
