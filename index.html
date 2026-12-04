@@ -4,6 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Monitor ESP32 | Telemetría de Motor</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -11,17 +14,41 @@
     <div class="dashboard">
         <header class="header">
             <div class="title-group">
-                <h1>ESP32 // MONITOR DE MOTOR</h1>
+                <h1>ESP32 // Telemetría de Motor</h1>
                 <p class="subtitle">Nodo: <strong>MTR-04-IND</strong> &bull; IP: 192.168.1.104</p>
             </div>
-            <div class="status-badge">
-                <span class="dot"></span>
-                <span>En línea</span>
+            
+            <div class="header-right">
+                <span class="datetime" id="reloj">04 Dic 2026 &bull; 12:00:00</span>
+                <div class="status-badge">
+                    <span class="dot"></span>
+                    <span>En línea</span>
+                </div>
             </div>
         </header>
 
+        <!-- Lecturas actuales en tiempo real -->
         <main class="grid">
-            <!-- Tarjeta 1: Temperatura -->
+            <!-- Tarjeta 1: Humedad -->
+            <section class="card">
+                <div class="card-header">
+                    <span class="label">Humedad Relativa Ambiente</span>
+                    <span class="tag ok">Óptima</span>
+                </div>
+                <div class="value-group">
+                    <span class="value">46</span>
+                    <span class="unit">%</span>
+                </div>
+                <div class="bar-container">
+                    <div class="bar-fill hum" style="width: 46%;"></div>
+                </div>
+                <div class="card-footer">
+                    <span>Mín: 30 %</span>
+                    <span>Máx: 75 %</span>
+                </div>
+            </section>
+
+            <!-- Tarjeta 2: Temperatura -->
             <section class="card">
                 <div class="card-header">
                     <span class="label">Temperatura de Carcasa</span>
@@ -40,7 +67,7 @@
                 </div>
             </section>
 
-            <!-- Tarjeta 2: Vibraciones -->
+            <!-- Tarjeta 3: Vibraciones -->
             <section class="card">
                 <div class="card-header">
                     <span class="label">Vibración RMS (Eje X/Y)</span>
@@ -58,80 +85,133 @@
                     <span>Límite: 5.00 mm/s</span>
                 </div>
             </section>
-
-            <!-- Tarjeta 3: Humedad -->
-            <section class="card">
-                <div class="card-header">
-                    <span class="label">Humedad Relativa Ambiente</span>
-                    <span class="tag ok">Óptima</span>
-                </div>
-                <div class="value-group">
-                    <span class="value">46</span>
-                    <span class="unit">%</span>
-                </div>
-                <div class="bar-container">
-                    <div class="bar-fill hum" style="width: 46%;"></div>
-                </div>
-                <div class="card-footer">
-                    <span>Mín: 30 %</span>
-                    <span>Máx: 75 %</span>
-                </div>
-            </section>
         </main>
 
-        <!-- Registro histórico simulado -->
+        <!-- Registro histórico en recuadros -->
         <section class="log-section">
             <h2>Últimas Lecturas Registradas (Buffer ESP32)</h2>
-            <div class="table-wrapper">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Timestamp</th>
-                            <th>Temperatura</th>
-                            <th>Vibración</th>
-                            <th>Humedad</th>
-                            <th>Estado</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>11:28:45</td>
-                            <td>68.4 °C</td>
-                            <td>3.82 mm/s</td>
-                            <td>46 %</td>
-                            <td><span class="text-warn">Alerta leve vibración</span></td>
-                        </tr>
-                        <tr>
-                            <td>11:28:30</td>
-                            <td>68.1 °C</td>
-                            <td>3.45 mm/s</td>
-                            <td>46 %</td>
-                            <td><span class="text-ok">Operación nominal</span></td>
-                        </tr>
-                        <tr>
-                            <td>11:28:15</td>
-                            <td>67.9 °C</td>
-                            <td>2.90 mm/s</td>
-                            <td>47 %</td>
-                            <td><span class="text-ok">Operación nominal</span></td>
-                        </tr>
-                        <tr>
-                            <td>11:28:00</td>
-                            <td>67.5 °C</td>
-                            <td>2.78 mm/s</td>
-                            <td>47 %</td>
-                            <td><span class="text-ok">Operación nominal</span></td>
-                        </tr>
-                    </tbody>
-                </table>
+            
+            <div class="log-grid">
+                <!-- Recuadro Lectura 1 -->
+                <article class="log-card">
+                    <div class="log-card-header">
+                        <span class="log-time">11:51:00</span>
+                        <span class="tag warn">Alerta vibración</span>
+                    </div>
+                    <div class="log-metrics">
+                        <div class="metric-item">
+                            <span class="metric-label">Humedad</span>
+                            <span class="metric-val hum-text">46 %</span>
+                        </div>
+                        <div class="metric-item">
+                            <span class="metric-label">Temp.</span>
+                            <span class="metric-val temp-text">68.4 °C</span>
+                        </div>
+                        <div class="metric-item">
+                            <span class="metric-label">Vibración</span>
+                            <span class="metric-val vib-text">3.82 mm/s</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Recuadro Lectura 2 -->
+                <article class="log-card">
+                    <div class="log-card-header">
+                        <span class="log-time">11:50:45</span>
+                        <span class="tag ok">Nominal</span>
+                    </div>
+                    <div class="log-metrics">
+                        <div class="metric-item">
+                            <span class="metric-label">Humedad</span>
+                            <span class="metric-val hum-text">46 %</span>
+                        </div>
+                        <div class="metric-item">
+                            <span class="metric-label">Temp.</span>
+                            <span class="metric-val temp-text">68.1 °C</span>
+                        </div>
+                        <div class="metric-item">
+                            <span class="metric-label">Vibración</span>
+                            <span class="metric-val vib-text">3.45 mm/s</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Recuadro Lectura 3 -->
+                <article class="log-card">
+                    <div class="log-card-header">
+                        <span class="log-time">11:50:30</span>
+                        <span class="tag ok">Nominal</span>
+                    </div>
+                    <div class="log-metrics">
+                        <div class="metric-item">
+                            <span class="metric-label">Humedad</span>
+                            <span class="metric-val hum-text">47 %</span>
+                        </div>
+                        <div class="metric-item">
+                            <span class="metric-label">Temp.</span>
+                            <span class="metric-val temp-text">67.9 °C</span>
+                        </div>
+                        <div class="metric-item">
+                            <span class="metric-label">Vibración</span>
+                            <span class="metric-val vib-text">2.90 mm/s</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Recuadro Lectura 4 -->
+                <article class="log-card">
+                    <div class="log-card-header">
+                        <span class="log-time">11:50:15</span>
+                        <span class="tag ok">Nominal</span>
+                    </div>
+                    <div class="log-metrics">
+                        <div class="metric-item">
+                            <span class="metric-label">Humedad</span>
+                            <span class="metric-val hum-text">47 %</span>
+                        </div>
+                        <div class="metric-item">
+                            <span class="metric-label">Temp.</span>
+                            <span class="metric-val temp-text">67.5 °C</span>
+                        </div>
+                        <div class="metric-item">
+                            <span class="metric-label">Vibración</span>
+                            <span class="metric-val vib-text">2.78 mm/s</span>
+                        </div>
+                    </div>
+                </article>
             </div>
         </section>
 
         <footer class="footer">
             <span>Firmware v2.4.1 &bull; Frecuencia de muestreo: 15s</span>
-            <span>Vista estática de simulación</span>
+            <span>Vista de simulación</span>
         </footer>
     </div>
+
+    <script>
+        (function() {
+            const meses = ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"];
+            const elReloj = document.getElementById("reloj");
+
+            function actualizarReloj() {
+                const ahora = new Date();
+                const dia = String(ahora.getDate()).padStart(2, "0");
+                const mes = meses[ahora.getMonth()];
+                const anio = ahora.getFullYear();
+
+                const horas = String(ahora.getHours()).padStart(2, "0");
+                const minutos = String(ahora.getMinutes()).padStart(2, "0");
+                const segundos = String(ahora.getSeconds()).padStart(2, "0");
+
+                if (elReloj) {
+                    elReloj.textContent = dia + " " + mes + " " + anio + " • " + horas + ":" + minutos + ":" + segundos;
+                }
+            }
+
+            actualizarReloj();
+            setInterval(actualizarReloj, 1000);
+        })();
+    </script>
 
 </body>
 </html>
